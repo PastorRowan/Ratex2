@@ -1,0 +1,58 @@
+{
+    "name": "myquizes",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "main": "./mainOut/index.js",
+    "scripts": {
+        "dev": "rollup -c -w",
+        "package": "npm run build && electron-builder",
+        "build:main": "tsc -p main/tsconfig.json",
+        "build:renderer": "rollup -c",
+        "build": "npm run build:main && npm run build:renderer",
+        "start": "npm run build && electron ."
+    },
+    "devDependencies": {
+        "@rollup/plugin-commonjs": "^24.0.0",
+        "@rollup/plugin-json": "^6.1.0",
+        "@rollup/plugin-node-resolve": "^15.0.0",
+        "@rollup/plugin-terser": "^0.4.0",
+        "@rollup/plugin-typescript": "^12.3.0",
+        "electron": "^39.2.3",
+        "electron-builder": "^26.0.12",
+        "rollup": "^3.15.0",
+        "rollup-plugin-css-only": "^4.3.0",
+        "rollup-plugin-livereload": "^2.0.0",
+        "rollup-plugin-svelte": "^7.2.2",
+        "svelte": "^5.44.1",
+        "typescript": "^5.9.3"
+    },
+    "dependencies": {
+        "ace-builds": "^1.43.5",
+        "ajv": "^6.12.6",
+        "big-integer": "^1.6.52",
+        "dotenv": "^17.2.3",
+        "jsonc-parser": "^3.3.1",
+        "telegram": "^2.26.22"
+    },
+    "build": {
+        "appId": "com.yourapp.id",
+        "productName": "SvelteApp",
+        "directories": {
+            "buildResources": "resources",
+            "output": "dist"
+        },
+        "files": [
+            "!**/node_modules/*/{test,__tests__}/**"
+        ],
+        "win": {
+            "target": "nsis"
+        },
+        "mac": {
+            "target": "dmg"
+        },
+        "linux": {
+            "target": "AppImage"
+        }
+    }
+}

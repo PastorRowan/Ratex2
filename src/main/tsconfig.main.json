@@ -1,0 +1,20 @@
+
+{
+    "compilerOptions": {
+        "target": "ES2020",
+        "module": "ESNext",
+        "moduleResolution": "node",
+        "rootDir": ".",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "isolatedModules": false,
+        "resolveJsonModule": true,
+        "lib": ["ES2020"],
+        "noEmitOnError": true,
+        "allowSyntheticDefaultImports": false
+    },
+    "include": ["/**/*"],
+    "exclude": ["preload.ts"]
+}

@@ -1,0 +1,9 @@
+
+{
+    "files": [],
+    "references": [
+        { "path": "./src/renderer/tsconfig.renderer.json" },
+        { "path": "./src/main/tsconfig.main.json" },
+        { "path": "./src/main/tsconfig.preload.json" }
+    ]
+}

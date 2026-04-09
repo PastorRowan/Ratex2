@@ -1,0 +1,38 @@
+{
+    "name": "ratex2",
+    "version": "1.0.0",
+    "description": "Math editor easy",
+    "keywords": [
+        "Math",
+        "editor"
+    ],
+    "homepage": "https://github.com/PastorRowan/Ratex#readme",
+    "bugs": {
+        "url": "https://github.com/PastorRowan/Ratex/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PastorRowan/Ratex.git"
+    },
+    "license": "MIT",
+    "author": "PastorRowan",
+    "type": "module",
+    "main": "index.js",
+    "scripts": {
+
+"build:renderer": "npm run scripts/bundle-renderer.js --src ts-out/renderer/index.js --out bundles/renderer/index.bundle.js",
+"build:main:main": "npm run scripts/bundle-main.js --src ts-out/main/main.js --out bundles/main/main.bundle.js",
+"build:main:preload": "npm run scripts/bundle-preload.js --src ts-out/main/preload.js --out bundles/main/preload.bundle.js",
+"build:main": "npm run build:main:main && npm run build:main:preload",
+"build": "npm run build:main && npm run build:renderer",
+"test": "echo \"Error: no test specified\" && exit 1"
+
+    },
+    "devDependencies": {
+        "@rollup/plugin-node-resolve": "^16.0.3",
+        "electron": "^39.2.7",
+        "electron-builder": "^26.0.12",
+        "rollup": "^4.55.1",
+        "typescript": "^5.9.3"
+    }
+}
